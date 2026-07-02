@@ -1,0 +1,415 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=1400">
+<title>Meeting Summary</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap');
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Inter', sans-serif;
+    background: #0f1117;
+    color: #fff;
+    width: 1400px;
+    padding: 48px;
+  }
+
+  /* ── Header ── */
+  .header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 36px;
+    padding-bottom: 24px;
+    border-bottom: 1px solid rgba(255,255,255,0.1);
+  }
+  .header-left h1 {
+    font-size: 32px;
+    font-weight: 800;
+    letter-spacing: -0.5px;
+    background: linear-gradient(90deg, #fff 60%, rgba(255,255,255,0.4));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .header-left p {
+    font-size: 14px;
+    color: rgba(255,255,255,0.4);
+    margin-top: 4px;
+    font-weight: 400;
+  }
+  .badge {
+    background: rgba(255,255,255,0.07);
+    border: 1px solid rgba(255,255,255,0.12);
+    padding: 8px 18px;
+    border-radius: 100px;
+    font-size: 13px;
+    font-weight: 500;
+    color: rgba(255,255,255,0.6);
+  }
+
+  /* ── Vision banner ── */
+  .vision {
+    background: linear-gradient(135deg, #1a1f35 0%, #161b2e 100%);
+    border: 1px solid rgba(99,120,255,0.3);
+    border-radius: 16px;
+    padding: 28px 36px;
+    margin-bottom: 28px;
+    display: flex;
+    align-items: center;
+    gap: 24px;
+  }
+  .vision-icon {
+    font-size: 40px;
+    flex-shrink: 0;
+  }
+  .vision-text h2 {
+    font-size: 18px;
+    font-weight: 700;
+    color: #a5b4fc;
+    margin-bottom: 6px;
+  }
+  .vision-text p {
+    font-size: 14px;
+    line-height: 1.6;
+    color: rgba(255,255,255,0.65);
+  }
+  .vision-text strong { color: #fff; font-weight: 600; }
+
+  /* ── Grid ── */
+  .grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+  .grid-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 20px;
+    margin-bottom: 20px;
+  }
+
+  /* ── Card ── */
+  .card {
+    background: rgba(255,255,255,0.04);
+    border: 1px solid rgba(255,255,255,0.08);
+    border-radius: 14px;
+    padding: 22px 24px;
+  }
+  .card-header {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+  .card-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 16px;
+    flex-shrink: 0;
+  }
+  .card-title {
+    font-size: 13px;
+    font-weight: 700;
+    letter-spacing: 0.6px;
+    text-transform: uppercase;
+  }
+
+  /* Colour themes */
+  .red    { border-color: rgba(239,68,68,0.3);  }
+  .red    .card-icon { background: rgba(239,68,68,0.15); }
+  .red    .card-title { color: #f87171; }
+
+  .amber  { border-color: rgba(251,146,60,0.3); }
+  .amber  .card-icon { background: rgba(251,146,60,0.15); }
+  .amber  .card-title { color: #fb923c; }
+
+  .green  { border-color: rgba(34,197,94,0.3);  }
+  .green  .card-icon { background: rgba(34,197,94,0.15); }
+  .green  .card-title { color: #4ade80; }
+
+  .blue   { border-color: rgba(59,130,246,0.3); }
+  .blue   .card-icon { background: rgba(59,130,246,0.15); }
+  .blue   .card-title { color: #60a5fa; }
+
+  .purple { border-color: rgba(168,85,247,0.3); }
+  .purple .card-icon { background: rgba(168,85,247,0.15); }
+  .purple .card-title { color: #c084fc; }
+
+  .pink   { border-color: rgba(236,72,153,0.3); }
+  .pink   .card-icon { background: rgba(236,72,153,0.15); }
+  .pink   .card-title { color: #f472b6; }
+
+  .teal   { border-color: rgba(20,184,166,0.3); }
+  .teal   .card-icon { background: rgba(20,184,166,0.15); }
+  .teal   .card-title { color: #2dd4bf; }
+
+  /* ── Bullets ── */
+  ul { list-style: none; }
+  ul li {
+    font-size: 13px;
+    line-height: 1.5;
+    color: rgba(255,255,255,0.7);
+    padding: 5px 0;
+    padding-left: 16px;
+    position: relative;
+    border-bottom: 1px solid rgba(255,255,255,0.05);
+  }
+  ul li:last-child { border-bottom: none; }
+  ul li::before {
+    content: '›';
+    position: absolute;
+    left: 0;
+    color: rgba(255,255,255,0.25);
+    font-weight: 600;
+  }
+  ul li strong { color: #fff; font-weight: 600; }
+
+  /* ── Action items table ── */
+  .actions { width: 100%; border-collapse: collapse; }
+  .actions tr { border-bottom: 1px solid rgba(255,255,255,0.06); }
+  .actions tr:last-child { border-bottom: none; }
+  .actions td {
+    padding: 9px 6px;
+    font-size: 13px;
+    color: rgba(255,255,255,0.7);
+    vertical-align: top;
+  }
+  .actions td:first-child { width: 28px; text-align: center; }
+  .dot {
+    width: 8px; height: 8px;
+    border-radius: 50%;
+    display: inline-block;
+  }
+  .dot-red    { background: #f87171; }
+  .dot-amber  { background: #fb923c; }
+  .actions td.owner {
+    color: rgba(255,255,255,0.4);
+    font-size: 12px;
+    white-space: nowrap;
+    padding-left: 12px;
+  }
+
+  /* ── Questions ── */
+  .q-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+  }
+  .q-chip {
+    background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(255,255,255,0.1);
+    border-radius: 8px;
+    padding: 10px 14px;
+    font-size: 12.5px;
+    color: rgba(255,255,255,0.65);
+    line-height: 1.4;
+  }
+  .q-chip::before { content: '?  '; color: rgba(255,255,255,0.2); font-weight: 700; }
+
+  /* ── Footer ── */
+  .footer {
+    margin-top: 28px;
+    padding-top: 18px;
+    border-top: 1px solid rgba(255,255,255,0.07);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .footer p { font-size: 12px; color: rgba(255,255,255,0.25); }
+  .pill-row { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill {
+    background: rgba(255,255,255,0.06);
+    border-radius: 100px;
+    padding: 4px 12px;
+    font-size: 11px;
+    color: rgba(255,255,255,0.35);
+    font-weight: 500;
+  }
+</style>
+</head>
+<body>
+
+<!-- Header -->
+<div class="header">
+  <div class="header-left">
+    <h1>Running App — Project Meeting</h1>
+    <p>May 2026 · Internal strategy session</p>
+  </div>
+  <div class="badge">📋 Meeting Summary</div>
+</div>
+
+<!-- Vision -->
+<div class="vision">
+  <div class="vision-icon">🏃</div>
+  <div class="vision-text">
+    <h2>Core Vision</h2>
+    <p>
+      An <strong>internal company challenge platform</strong> for employees built on top of Nike &amp; Strava data.
+      Not a fitness app clone — a <strong>community engagement layer</strong> with gamification, leaderboards, and a reward system,
+      eliminating the manual work of identifying and rewarding top participants.
+    </p>
+  </div>
+</div>
+
+<!-- Row 1: Actions | Features | Tech -->
+<div class="grid">
+
+  <!-- Action Items -->
+  <div class="card red">
+    <div class="card-header">
+      <div class="card-icon">⚡</div>
+      <span class="card-title">Action Items</span>
+    </div>
+    <table class="actions">
+      <tr>
+        <td><span class="dot dot-red"></span></td>
+        <td>Check GitHub access</td>
+        <td class="owner">Rafael</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-red"></span></td>
+        <td>Resolve suspended enterprise email</td>
+        <td class="owner">Angel</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Define first vertical slice</td>
+        <td class="owner">Team</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Decide mobile vs web first</td>
+        <td class="owner">Team</td>
+      </tr>
+      <tr>
+        <td><span class="dot dot-amber"></span></td>
+        <td>Draft Nike &amp; Strava API consent docs</td>
+        <td class="owner">TBD</td>
+      </tr>
+    </table>
+  </div>
+
+  <!-- Core Features -->
+  <div class="card blue">
+    <div class="card-header">
+      <div class="card-icon">⚙️</div>
+      <span class="card-title">Core Features</span>
+    </div>
+    <ul>
+      <li><strong>Challenge Management:</strong> create, open, close, schedule</li>
+      <li><strong>Two roles:</strong> Admin &amp; User</li>
+      <li>Leaderboard &amp; rankings</li>
+      <li>Push notifications</li>
+      <li>Manual session upload <em>(+ verification)</em></li>
+      <li>Widget support</li>
+    </ul>
+  </div>
+
+  <!-- Gamification -->
+  <div class="card purple">
+    <div class="card-header">
+      <div class="card-icon">🏆</div>
+      <span class="card-title">Gamification</span>
+    </div>
+    <ul>
+      <li>Medals &amp; achievements</li>
+      <li>In-app currency / XP</li>
+      <li>Active trackers &amp; streaks</li>
+      <li><strong>External rewards:</strong> t-shirts, caps, prizes</li>
+      <li><strong>Explore internal:</strong> payments, memberships</li>
+      <li>Benefic / charitable causes</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Row 2: Tech | UX | Future -->
+<div class="grid">
+
+  <!-- Tech Stack -->
+  <div class="card green">
+    <div class="card-header">
+      <div class="card-icon">🛠</div>
+      <span class="card-title">Technical Decisions</span>
+    </div>
+    <ul>
+      <li><strong>Nike API</strong> — WebView bearer interception ✅</li>
+      <li><strong>Strava API</strong> — OAuth via Chrome Custom Tabs ✅</li>
+      <li>Explore other data sources (Health Connect, exports)</li>
+      <li>Web app + WebView vs purely native — TBD</li>
+      <li>Evaluate <strong>Kotlin Multiplatform</strong> for iOS coverage</li>
+      <li>Animations for UX polish</li>
+    </ul>
+  </div>
+
+  <!-- UX / Onboarding -->
+  <div class="card teal">
+    <div class="card-header">
+      <div class="card-icon">✨</div>
+      <span class="card-title">UX &amp; Onboarding</span>
+    </div>
+    <ul>
+      <li>Reduce friction: <strong>download → login → go</strong></li>
+      <li>SSO first (Google, Apple) — username/password fallback</li>
+      <li>Address resistance to change proactively</li>
+      <li>Seamless API consent flow for users</li>
+      <li>Nike &amp; Strava positioned as <em>data sources</em>, not clones</li>
+    </ul>
+  </div>
+
+  <!-- Future Scope -->
+  <div class="card pink">
+    <div class="card-header">
+      <div class="card-icon">🔭</div>
+      <span class="card-title">Future Scope</span>
+    </div>
+    <ul>
+      <li>Multi-sport: padel, football, others</li>
+      <li>Different ranking systems per sport</li>
+      <li>Generic platform architecture from v1?</li>
+      <li>Internal reward system (payments, perks)</li>
+      <li>Benefic causes tied to challenge outcomes</li>
+    </ul>
+  </div>
+</div>
+
+<!-- Row 3: Open Questions full width -->
+<div class="card amber" style="margin-bottom: 0;">
+  <div class="card-header">
+    <div class="card-icon">❓</div>
+    <span class="card-title">Open Questions</span>
+  </div>
+  <div class="q-grid">
+    <div class="q-chip">Mobile first or web first?</div>
+    <div class="q-chip">Web app + WebView, or purely native?</div>
+    <div class="q-chip">Kotlin Multiplatform or other cross-platform?</div>
+    <div class="q-chip">What is the first vertical slice to ship?</div>
+    <div class="q-chip">How do we verify manual run submissions?</div>
+    <div class="q-chip">Internal rewards — legal &amp; financial feasibility?</div>
+    <div class="q-chip">Build sport-agnostic from v1 or refactor later?</div>
+    <div class="q-chip">Any data source beyond Nike &amp; Strava APIs?</div>
+    <div class="q-chip">Consent flow: web, mobile, or both?</div>
+  </div>
+</div>
+
+<!-- Footer -->
+<div class="footer">
+  <p>Internal use only · Running App Project · May 2026</p>
+  <div class="pill-row">
+    <span class="pill">Nike API</span>
+    <span class="pill">Strava API</span>
+    <span class="pill">Challenge Platform</span>
+    <span class="pill">Gamification</span>
+    <span class="pill">KMP</span>
+  </div>
+</div>
+
+</body>
+</html>
