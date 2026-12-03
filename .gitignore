@@ -20,3 +20,6 @@ build/
 .kotlin/
 kotlin-js-store/
 .claude/
+
+# Reference APKs for analysis (large, third-party)
+/exampleApps/
